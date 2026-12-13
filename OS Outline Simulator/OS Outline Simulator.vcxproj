@@ -131,6 +131,9 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="Common\ConsoleUI.cpp" />
+    <ClCompile Include="Common\InputUtils.cpp" />
+    <ClCompile Include="Common\TheoryViewer.cpp" />
     <ClCompile Include="Modules\CpuScheduling\CpuSchedulingModule.cpp" />
     <ClCompile Include="Modules\Deadlocks\DeadlocksModule.cpp" />
     <ClCompile Include="Modules\FileDiskManagement\FileDiskModule.cpp" />
@@ -142,6 +145,9 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Common\AppInfo.h" />
+    <ClInclude Include="Common\ConsoleUI.h" />
+    <ClInclude Include="Common\InputUtils.h" />
+    <ClInclude Include="Common\TheoryViewer.h" />
     <ClInclude Include="Modules\CpuScheduling\CpuSchedulingModule.h" />
     <ClInclude Include="Modules\Deadlocks\DeadlocksModule.h" />
     <ClInclude Include="Modules\FileDiskManagement\FileDiskModule.h" />

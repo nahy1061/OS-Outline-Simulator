@@ -45,6 +45,15 @@
     <ClCompile Include="OS Outline Simulator.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
+    <ClCompile Include="Common\ConsoleUI.cpp">
+      <Filter>Common</Filter>
+    </ClCompile>
+    <ClCompile Include="Common\InputUtils.cpp">
+      <Filter>Common</Filter>
+    </ClCompile>
+    <ClCompile Include="Common\TheoryViewer.cpp">
+      <Filter>Common</Filter>
+    </ClCompile>
     <ClCompile Include="Modules\Fundamentals\FundamentalsModule.cpp">
       <Filter>Modules\Fundamentals</Filter>
     </ClCompile>
@@ -69,6 +78,15 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Common\AppInfo.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Common\ConsoleUI.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Common\InputUtils.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Common\TheoryViewer.h">
       <Filter>Common</Filter>
     </ClInclude>
     <ClInclude Include="Modules\Fundamentals\FundamentalsModule.h">
