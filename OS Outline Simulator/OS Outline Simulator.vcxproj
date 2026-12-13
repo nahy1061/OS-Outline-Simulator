@@ -138,6 +138,7 @@
     <ClCompile Include="Modules\CpuScheduling\SchedulingAlgorithms.cpp" />
     <ClCompile Include="Modules\Deadlocks\BankersAlgorithm.cpp" />
     <ClCompile Include="Modules\Deadlocks\DeadlocksModule.cpp" />
+    <ClCompile Include="Modules\FileDiskManagement\FileDiskAlgorithms.cpp" />
     <ClCompile Include="Modules\FileDiskManagement\FileDiskModule.cpp" />
     <ClCompile Include="Modules\Fundamentals\FundamentalsModule.cpp" />
     <ClCompile Include="Modules\LinuxLabs\LinuxLabsModule.cpp" />
@@ -155,6 +156,7 @@
     <ClInclude Include="Modules\CpuScheduling\SchedulingAlgorithms.h" />
     <ClInclude Include="Modules\Deadlocks\BankersAlgorithm.h" />
     <ClInclude Include="Modules\Deadlocks\DeadlocksModule.h" />
+    <ClInclude Include="Modules\FileDiskManagement\FileDiskAlgorithms.h" />
     <ClInclude Include="Modules\FileDiskManagement\FileDiskModule.h" />
     <ClInclude Include="Modules\Fundamentals\FundamentalsModule.h" />
     <ClInclude Include="Modules\LinuxLabs\LinuxLabsModule.h" />

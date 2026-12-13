@@ -7,6 +7,7 @@
 
 #include "Common/ConsoleUI.h"
 #include "Common/InputUtils.h"
+#include "Common/TheoryViewer.h"
 #include "Modules/CpuScheduling/SchedulingAlgorithms.h"
 
 namespace osim::cpu {
@@ -205,9 +206,119 @@ void runSingleSchedulingSim() {
     ui::pauseForEnter();
 }
 
-void showPendingPhase4() {
-    ui::printWarning("Burst prediction, MLFQ demo, and theory content will be added in Phase 4.");
+void runBurstAndMlfqDemo() {
+    ui::clearScreen();
+    ui::printSectionHeader("SJF Next-Burst Predictor & MLFQ Demo",
+                           "Main Menu > Module 2 > Demos");
+
+    std::cout << "  [1] SJF Next-Burst Exponential Averaging Calculator\n";
+    std::cout << "  [2] Multilevel Feedback Queue (MLFQ) Demotion Trace\n";
+    int choice = 1;
+    if (!input::readInt("Choice (1-2): ", 1, 2, choice)) {
+        return;
+    }
+
+    if (choice == 1) {
+        double alpha = 0.5;
+        double tau0 = 10.0;
+        std::vector<int> actuals = {6, 4, 6, 4, 13, 13, 13};
+        bool usePreset = true;
+        if (!input::readYesNo("Use textbook preset (alpha=0.5, tau0=10, bursts=[6 4 6 4 13 13 13])? (y/n): ",
+                              usePreset)) {
+            return;
+        }
+        if (!usePreset) {
+            if (!input::readDouble("Alpha (0.0 - 1.0): ", 0.0, 1.0, alpha)) return;
+            if (!input::readDouble("Initial estimate tau_0 (1 - 500): ", 1.0, 500.0, tau0)) return;
+            if (!input::readIntList("Observed CPU bursts (1-15 integers): ", 1, 500, 1, 15, actuals)) return;
+        }
+
+        const auto taus = predictNextBursts(alpha, tau0, actuals);
+        std::vector<std::vector<std::string>> rows;
+        for (std::size_t i = 0; i < actuals.size(); ++i) {
+            rows.push_back({
+                "n=" + std::to_string(i),
+                fmtDouble(taus[i]),
+                std::to_string(actuals[i]),
+                fmtDouble(taus[i + 1])
+            });
+        }
+        std::cout << "\nFormula: tau_{n+1} = alpha * t_n + (1 - alpha) * tau_n\n";
+        ui::printTable({"Step", "Prior Est (tau_n)", "Actual (t_n)", "Next Est (tau_{n+1})"},
+                       rows, {false, true, true, true});
+    } else {
+        const std::vector<ProcessSpec> procs = {
+            {"P1 (CPU-bound)", 0, 10, 1},
+            {"P2 (Interactive)", 1, 2, 1},
+            {"P3 (Medium)", 2, 5, 1}
+        };
+        const auto slices = simulateMLFQ(procs, 2, 4);
+        std::vector<std::vector<std::string>> rows;
+        for (const auto& s : slices) {
+            rows.push_back({
+                s.pid,
+                "Q" + std::to_string(s.queueLevel),
+                std::to_string(s.startTime) + " -> " + std::to_string(s.endTime),
+                s.demoted ? ("Demoted to Q" + std::to_string(s.queueLevel + 1)) : "Completed / Q2"
+            });
+        }
+        std::cout << "\nQueues: Q0 (RR, q=2) -> Q1 (RR, q=4) -> Q2 (FCFS)\n";
+        ui::printTable({"Process", "Queue", "Time Window", "Outcome"}, rows);
+    }
+
     ui::pauseForEnter();
+}
+
+void runCpuTheory() {
+    const std::vector<theory::TheoryTopic> topics = {
+        {
+            "CPU Scheduling Objectives & Criteria",
+            "Theory Week 5 | Ch. 5",
+            "CPU scheduling decides which READY process gets the CPU core to maximize utilization "
+            "and responsiveness in multiprogrammed systems.",
+            {
+                "CPU Utilization: Keep CPU as busy as possible (typically 40%-90%).",
+                "Throughput: Number of processes completed per unit time.",
+                "Turnaround Time (TAT = Completion - Arrival): Total time from submission to completion.",
+                "Waiting Time (WT = TAT - Burst): Total time spent waiting in the ready queue.",
+                "Response Time: Time from submission until first CPU response (critical for interactive systems)."
+            },
+            "Non-preemptive scheduling holds the CPU until exit or I/O wait; preemptive scheduling allows interruption via timer or higher-priority arrival.",
+            "  [Ready Queue] ---> [Short-Term Scheduler] ---> [CPU Core]\n"
+            "       ^                                             |\n"
+            "       +----------- Preemption / Time Slice ---------+ "
+        },
+        {
+            "FCFS, SJF, Priority & Round Robin Comparison",
+            "Theory Week 6 | Ch. 5",
+            "Each scheduling algorithm optimizes different criteria and carries distinct trade-offs.",
+            {
+                "FCFS: Simple FIFO queue; non-preemptive; suffers from Convoy Effect when a long burst precedes short ones.",
+                "SJF / SRTF: Provably minimum average waiting time, but requires predicting next CPU burst via exponential averaging.",
+                "Priority Scheduling: Selects lowest priority number (or highest rank); may cause starvation, mitigated by Aging.",
+                "Round Robin (RR): Preemptive FCFS with fixed time quantum q; small q increases context switches, large q degenerates to FCFS."
+            },
+            "If burst lengths are (24, 3, 3) arriving at t=0: FCFS avg WT = (0+24+27)/3 = 17.0, whereas SJF avg WT = (0+3+6)/3 = 3.0.",
+            "  Convoy Effect (FCFS): |        P1 (24)        |P2|P3|\n"
+            "  SJF Optimal Order   : |P2|P3|        P1 (24)        |"
+        },
+        {
+            "Multilevel Queue (MLQ), MLFQ & Processor Scheduling",
+            "Theory Week 7 | Ch. 5 (Sec 5.5)",
+            "Multilevel queues partition the ready queue by process type; Multilevel Feedback Queues (MLFQ) "
+            "allow processes to move dynamically between queues based on CPU behavior.",
+            {
+                "MLQ: Fixed priority queues (e.g., Foreground RR vs Background FCFS).",
+                "MLFQ: New jobs start in highest queue; CPU-bound jobs that use full quantums demote downward; Aging promotes starving jobs upward.",
+                "Processor Scheduling (Sec 5.5): Asymmetric vs Symmetric Multiprocessing (SMP), processor affinity (soft/hard), and load balancing (push/pull migration)."
+            },
+            "Interactive jobs finish quickly inside Q0 (q=2), while long batch computations sink to Q2 (FCFS).",
+            "  [Q0: RR q=2] ---> (quantum used) ---> [Q1: RR q=4] ---> [Q2: FCFS]"
+        }
+    };
+    theory::runTheoryBrowser("Module 2: CPU Scheduling",
+                             "Main Menu > Module 2 > Theory",
+                             topics);
 }
 
 } // namespace
@@ -215,8 +326,8 @@ void showPendingPhase4() {
 void runMenu() {
     const std::vector<ui::MenuOption> options = {
         {"FCFS, SJF/SRTF, Priority & Round Robin Simulator", "SIM", runSingleSchedulingSim},
-        {"SJF Next-Burst Predictor & MLFQ Demo (Phase 4)", "DEMO", showPendingPhase4},
-        {"Explore Theory & Diagrams (Phase 4)", "THEORY", showPendingPhase4}
+        {"SJF Next-Burst Predictor & MLFQ Demo", "DEMO", runBurstAndMlfqDemo},
+        {"Explore Theory & Diagrams (Weeks 5-7)", "THEORY", runCpuTheory}
     };
     ui::runMenuLoop("Module 2: CPU Scheduling",
                     "Main Menu > Module 2",

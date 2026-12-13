@@ -311,4 +311,81 @@ SchedulingResult simulateRoundRobin(const std::vector<ProcessSpec>& processes, i
                           rt, std::move(timeline), currentTime, busyTime);
 }
 
+std::vector<double> predictNextBursts(double alpha,
+                                      double initialTau,
+                                      const std::vector<int>& actualBursts) {
+    if (alpha < 0.0 || alpha > 1.0) {
+        throw std::invalid_argument("Alpha must be in [0.0, 1.0].");
+    }
+    std::vector<double> predictions;
+    predictions.reserve(actualBursts.size() + 1);
+    double tau = initialTau;
+    predictions.push_back(tau);
+    for (int actual : actualBursts) {
+        tau = alpha * static_cast<double>(actual) + (1.0 - alpha) * tau;
+        predictions.push_back(tau);
+    }
+    return predictions;
+}
+
+std::vector<MlfqSlice> simulateMLFQ(const std::vector<ProcessSpec>& processes,
+                                    int q0Quantum,
+                                    int q1Quantum) {
+    if (q0Quantum <= 0 || q1Quantum <= 0) {
+        throw std::invalid_argument("MLFQ quantums must be > 0.");
+    }
+    auto rt = initRuntime(processes);
+    std::queue<std::size_t> q[3];
+    std::size_t nextToArrive = 0;
+    std::size_t completed = 0;
+    int currentTime = 0;
+    std::vector<MlfqSlice> slices;
+
+    auto enqueueArrivals = [&]() {
+        while (nextToArrive < rt.size() && rt[nextToArrive].spec.arrivalTime <= currentTime) {
+            q[0].push(nextToArrive);
+            ++nextToArrive;
+        }
+    };
+
+    enqueueArrivals();
+    while (completed < rt.size()) {
+        int level = -1;
+        for (int lvl = 0; lvl < 3; ++lvl) {
+            if (!q[lvl].empty()) {
+                level = lvl;
+                break;
+            }
+        }
+        if (level == -1) {
+            currentTime = rt[nextToArrive].spec.arrivalTime;
+            enqueueArrivals();
+            continue;
+        }
+
+        const std::size_t idx = q[level].front();
+        q[level].pop();
+        auto& p = rt[idx];
+
+        const int quantum = (level == 0) ? q0Quantum : (level == 1 ? q1Quantum : p.remaining);
+        const int slice = std::min(quantum, p.remaining);
+        const int end = currentTime + slice;
+        p.remaining -= slice;
+
+        const bool demoted = (p.remaining > 0 && level < 2);
+        slices.push_back({p.spec.pid, level, currentTime, end, demoted});
+
+        currentTime = end;
+        enqueueArrivals();
+
+        if (p.remaining == 0) {
+            ++completed;
+        } else {
+            const int nextLevel = (level < 2) ? (level + 1) : 2;
+            q[nextLevel].push(idx);
+        }
+    }
+    return slices;
+}
+
 } // namespace osim::cpu

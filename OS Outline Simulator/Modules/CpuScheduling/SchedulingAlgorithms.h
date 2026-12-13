@@ -46,4 +46,22 @@ SchedulingResult simulateSJF(const std::vector<ProcessSpec>& processes, bool pre
 SchedulingResult simulatePriority(const std::vector<ProcessSpec>& processes, bool preemptive);
 SchedulingResult simulateRoundRobin(const std::vector<ProcessSpec>& processes, int quantum);
 
+/// Exponential averaging for SJF burst prediction: tau_{n+1} = alpha * t_n + (1 - alpha) * tau_n.
+std::vector<double> predictNextBursts(double alpha,
+                                      double initialTau,
+                                      const std::vector<int>& actualBursts);
+
+struct MlfqSlice {
+    std::string pid;
+    int queueLevel = 0; // 0 (highest), 1, 2 (lowest)
+    int startTime = 0;
+    int endTime = 0;
+    bool demoted = false;
+};
+
+/// 3-level MLFQ simulation (Q0: RR q0, Q1: RR q1, Q2: FCFS).
+std::vector<MlfqSlice> simulateMLFQ(const std::vector<ProcessSpec>& processes,
+                                    int q0Quantum = 2,
+                                    int q1Quantum = 4);
+
 } // namespace osim::cpu

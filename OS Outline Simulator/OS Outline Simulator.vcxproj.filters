@@ -78,6 +78,9 @@
     <ClCompile Include="Modules\MemoryManagement\MemoryModule.cpp">
       <Filter>Modules\MemoryManagement</Filter>
     </ClCompile>
+    <ClCompile Include="Modules\FileDiskManagement\FileDiskAlgorithms.cpp">
+      <Filter>Modules\FileDiskManagement</Filter>
+    </ClCompile>
     <ClCompile Include="Modules\FileDiskManagement\FileDiskModule.cpp">
       <Filter>Modules\FileDiskManagement</Filter>
     </ClCompile>
@@ -121,6 +124,9 @@
     </ClInclude>
     <ClInclude Include="Modules\MemoryManagement\MemoryModule.h">
       <Filter>Modules\MemoryManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="Modules\FileDiskManagement\FileDiskAlgorithms.h">
+      <Filter>Modules\FileDiskManagement</Filter>
     </ClInclude>
     <ClInclude Include="Modules\FileDiskManagement\FileDiskModule.h">
       <Filter>Modules\FileDiskManagement</Filter>

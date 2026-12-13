@@ -270,4 +270,60 @@ PageReplacementResult simulatePageReplacement(PageReplacementAlgo algo,
     return res;
 }
 
+SegmentTranslationResult translateSegmentAddress(const std::vector<SegmentEntry>& table,
+                                                 int segmentNumber,
+                                                 int offset) {
+    SegmentTranslationResult res;
+    res.segmentNumber = segmentNumber;
+    res.offset = offset;
+
+    if (segmentNumber < 0 || segmentNumber >= static_cast<int>(table.size())) {
+        res.message = "TRAP: Invalid segment number " + std::to_string(segmentNumber) + ".";
+        return res;
+    }
+    const auto& seg = table[static_cast<std::size_t>(segmentNumber)];
+    if (offset < 0 || offset >= seg.limit) {
+        res.message = "TRAP (Segmentation Fault): Offset " + std::to_string(offset) +
+                      " >= Limit " + std::to_string(seg.limit) + " in segment '" + seg.name + "'.";
+        return res;
+    }
+
+    res.valid = true;
+    res.physicalAddress = seg.base + offset;
+    res.message = "Physical Address = " + std::to_string(seg.base) + " + " +
+                  std::to_string(offset) + " = " + std::to_string(res.physicalAddress);
+    return res;
+}
+
+WorkingSetResult analyzeWorkingSetThrashing(int totalFrames,
+                                            int windowDelta,
+                                            const std::vector<int>& refs) {
+    if (totalFrames <= 0 || windowDelta <= 0 || refs.empty()) {
+        throw std::invalid_argument("Invalid parameters for working-set analysis.");
+    }
+    WorkingSetResult res;
+    res.totalFrames = totalFrames;
+    res.windowDelta = windowDelta;
+
+    for (std::size_t i = 0; i < refs.size(); ++i) {
+        const std::size_t start = (i + 1 > static_cast<std::size_t>(windowDelta))
+                                      ? (i + 1 - static_cast<std::size_t>(windowDelta))
+                                      : 0;
+        std::vector<int> uniquePages;
+        for (std::size_t k = start; k <= i; ++k) {
+            if (std::find(uniquePages.begin(), uniquePages.end(), refs[k]) == uniquePages.end()) {
+                uniquePages.push_back(refs[k]);
+            }
+        }
+        const int wss = static_cast<int>(uniquePages.size());
+        const bool risk = (wss > totalFrames);
+        res.maxWss = std::max(res.maxWss, wss);
+        if (risk) {
+            ++res.thrashingSteps;
+        }
+        res.steps.push_back({refs[i], wss, risk});
+    }
+    return res;
+}
+
 } // namespace osim::memory

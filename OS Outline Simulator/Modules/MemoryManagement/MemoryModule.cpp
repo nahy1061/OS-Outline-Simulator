@@ -7,6 +7,7 @@
 
 #include "Common/ConsoleUI.h"
 #include "Common/InputUtils.h"
+#include "Common/TheoryViewer.h"
 #include "Modules/MemoryManagement/MemoryAlgorithms.h"
 
 namespace osim::memory {
@@ -261,9 +262,123 @@ void runPageReplacementUI() {
     ui::pauseForEnter();
 }
 
-void showPendingPhase4() {
-    ui::printWarning("Segmentation & Thrashing demos and memory theory will be added in Phase 4.");
+void runSegmentationAndThrashingDemo() {
+    ui::clearScreen();
+    ui::printSectionHeader("Segmentation & Thrashing Demo",
+                           "Main Menu > Module 5 > Segmentation & Thrashing");
+
+    std::cout << "  [1] Segmentation Address Translation (Base + Limit Check)\n";
+    std::cout << "  [2] Thrashing & Working-Set Window (Delta) Demo\n";
+    int choice = 1;
+    if (!input::readInt("Choice (1-2): ", 1, 2, choice)) {
+        return;
+    }
+
+    if (choice == 1) {
+        const std::vector<SegmentEntry> segs = {
+            {"Code", 1400, 1000},
+            {"Heap", 6300, 400},
+            {"Stack", 4300, 1100},
+            {"Shared", 3200, 1100}
+        };
+        std::vector<std::vector<std::string>> rows;
+        for (std::size_t i = 0; i < segs.size(); ++i) {
+            rows.push_back({std::to_string(i), segs[i].name,
+                            std::to_string(segs[i].base), std::to_string(segs[i].limit)});
+        }
+        ui::printTable({"Seg #", "Name", "Base", "Limit"}, rows, {true, false, true, true});
+
+        int segNum = 0;
+        int offset = 0;
+        if (!input::readInt("Enter Segment # (0-3): ", 0, 3, segNum)) return;
+        if (!input::readInt("Enter Offset (0-5000): ", 0, 5000, offset)) return;
+
+        const auto tr = translateSegmentAddress(segs, segNum, offset);
+        if (tr.valid) {
+            ui::printSuccess(tr.message);
+        } else {
+            ui::printError(tr.message);
+        }
+    } else {
+        int frames = 3;
+        int delta = 5;
+        const std::vector<int> refs = {1, 2, 3, 4, 1, 2, 5, 1, 2, 3, 4, 5, 6, 7, 1, 2};
+        if (!input::readInt("Available physical frames for process (1-8, try 3): ", 1, 8, frames)) return;
+        if (!input::readInt("Working-set window Delta (2-10, try 5): ", 2, 10, delta)) return;
+
+        const auto ws = analyzeWorkingSetThrashing(frames, delta, refs);
+        std::vector<std::vector<std::string>> rows;
+        for (std::size_t i = 0; i < ws.steps.size(); ++i) {
+            rows.push_back({
+                std::to_string(i + 1),
+                std::to_string(ws.steps[i].page),
+                std::to_string(ws.steps[i].workingSetSize),
+                ws.steps[i].thrashingRisk ? "THRASHING (WSS > Frames)" : "Stable"
+            });
+        }
+        ui::printTable({"Step", "Page", "WSS(Delta)", "Status"}, rows, {true, true, true, false});
+        if (ws.thrashingSteps > 0) {
+            ui::printError("Demand D = max WSS (" + std::to_string(ws.maxWss) +
+                           ") exceeds available frames (" + std::to_string(frames) +
+                           ") -> Thrashing detected in " + std::to_string(ws.thrashingSteps) + " steps!");
+        } else {
+            ui::printSuccess("All working-set sizes fit within " + std::to_string(frames) + " frames (No thrashing).");
+        }
+    }
+
     ui::pauseForEnter();
+}
+
+void runMemoryTheory() {
+    const std::vector<theory::TheoryTopic> topics = {
+        {
+            "Address Binding, Relocation, Swapping & Contiguous Allocation",
+            "Theory Week 11-12 | Ch. 8",
+            "Memory management binds logical addresses to physical addresses at compile, load, or execution time, "
+            "using Base and Limit hardware registers to enforce relocation and protection.",
+            {
+                "Swapping moves processes between main memory and backing store to support higher multiprogramming.",
+                "Fixed Partitions suffer from Internal Fragmentation (unused space inside an allocated partition).",
+                "Variable Partitions suffer from External Fragmentation (free memory scattered in small holes; mitigated by Compaction)."
+            },
+            "First-Fit scans from start; Best-Fit picks smallest sufficient hole; Worst-Fit picks largest hole.",
+            "  Logical Addr --> [ < Limit ? ] --yes--> [ + Base ] --> Physical Addr\n"
+            "                         |--no--> TRAP: Addressing Error"
+        },
+        {
+            "Paging, TLB, Segmentation & Paged Segmentation",
+            "Theory Week 12 | Ch. 8",
+            "Non-contiguous allocation eliminates external fragmentation by dividing logical memory into fixed-size "
+            "Pages (mapped to physical Frames via Page Table) or logical variable-size Segments.",
+            {
+                "TLB (Translation Lookaside Buffer): Fast associative cache storing recent page->frame mappings.",
+                "EAT = alpha * (TLB + Mem) + (1 - alpha) * (TLB + 2 * Mem).",
+                "Segmentation matches programmer view (Code, Stack, Heap) using (segment#, offset) with Base & Limit.",
+                "Paging with Segmentation (e.g., Multics / x86): Each segment is itself paged to eliminate external fragmentation."
+            },
+            "With 1024-byte pages, logical address 2050 = Page 2, Offset 2.",
+            "  Logical (p, d) --> [TLB Hit?] --yes--> Frame f --> (f, d)\n"
+            "                         |--no--> [Page Table Lookup] --> Frame f"
+        },
+        {
+            "Virtual Memory, Demand Paging, Frame Allocation & Thrashing",
+            "Theory Week 13, 16 | Ch. 9",
+            "Virtual memory separates logical memory from physical RAM via Demand Paging: pages are loaded only when referenced.",
+            {
+                "Page Fault Trap: OS locates page on disk, finds/evicts a frame (FIFO, Optimal, LRU), updates page table, and restarts instruction.",
+                "Belady's Anomaly: Under FIFO, more frames can unexpectedly cause more page faults (never happens in stack algorithms like Optimal/LRU).",
+                "Frame Allocation: Equal, Proportional, Global vs Local replacement.",
+                "Thrashing: Process spends more time paging than executing when sum(WSS) > m; detected via Working-Set Model or Page-Fault Frequency (PFF)."
+            },
+            "If page-fault rate climbs above upper PFF threshold and no free frames remain, the medium-term scheduler suspends a process.",
+            "  CPU Util ^    /\\   <-- Thrashing begins when sum(WSS) > total frames\n"
+            "           |   /  \\\n"
+            "           +--+----+---------> Degree of Multiprogramming"
+        }
+    };
+    theory::runTheoryBrowser("Module 5: Memory Management & Virtual Memory",
+                             "Main Menu > Module 5 > Theory",
+                             topics);
 }
 
 } // namespace
@@ -273,8 +388,8 @@ void runMenu() {
         {"Contiguous Allocation: First-Fit, Best-Fit, Worst-Fit", "SIM", runContiguousAllocatorUI},
         {"Paging & TLB Address Translation", "SIM", runPagingTranslatorUI},
         {"Page Replacement: FIFO, Optimal, LRU", "SIM", runPageReplacementUI},
-        {"Segmentation & Thrashing Demo (Phase 4)", "DEMO", showPendingPhase4},
-        {"Explore Theory & Diagrams (Phase 4)", "THEORY", showPendingPhase4}
+        {"Segmentation & Thrashing Demo", "DEMO", runSegmentationAndThrashingDemo},
+        {"Explore Theory & Diagrams (Weeks 11-13, 16)", "THEORY", runMemoryTheory}
     };
     ui::runMenuLoop("Module 5: Memory Management & Virtual Memory",
                     "Main Menu > Module 5",

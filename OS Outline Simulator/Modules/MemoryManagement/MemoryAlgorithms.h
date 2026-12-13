@@ -89,4 +89,40 @@ PageReplacementResult simulatePageReplacement(PageReplacementAlgo algo,
                                               int frameCount,
                                               const std::vector<int>& referenceString);
 
+struct SegmentEntry {
+    std::string name;
+    int base = 0;
+    int limit = 0;
+};
+
+struct SegmentTranslationResult {
+    bool valid = false;
+    int segmentNumber = 0;
+    int offset = 0;
+    int physicalAddress = -1;
+    std::string message;
+};
+
+SegmentTranslationResult translateSegmentAddress(const std::vector<SegmentEntry>& table,
+                                                 int segmentNumber,
+                                                 int offset);
+
+struct WorkingSetStep {
+    int page = 0;
+    int workingSetSize = 0;
+    bool thrashingRisk = false;
+};
+
+struct WorkingSetResult {
+    int totalFrames = 0;
+    int windowDelta = 0;
+    int maxWss = 0;
+    int thrashingSteps = 0;
+    std::vector<WorkingSetStep> steps;
+};
+
+WorkingSetResult analyzeWorkingSetThrashing(int totalFrames,
+                                            int windowDelta,
+                                            const std::vector<int>& refs);
+
 } // namespace osim::memory
