@@ -1,0 +1,57 @@
+# Visual Studio IDE / Cache
+.vs/
+*.suo
+*.user
+*.userosscache
+*.sln.docstates
+*.VC.db
+*.VC.VC.opendb
+*.db
+*.db-shm
+*.db-wal
+ipch/
+*.ipch
+
+# Build results
+[Dd]ebug/
+[Dd]ebugPublic/
+[Rr]elease/
+[Rr]eleases/
+x64/
+x86/
+[Aa][Rr][Mm]/
+[Aa][Rr][Mm]64/
+bld/
+[Bb]in/
+[Oo]bj/
+[Ll]og/
+*.tlog/
+*.log
+*.obj
+*.pdb
+*.ilk
+*.idb
+*.iobj
+*.ipdb
+*.exe
+*.dll
+*.lib
+*.exp
+*.lastbuildstate
+*.recipe
+
+# WSL / Linux lab compiled binaries (keep source, scripts, Makefile, docs)
+OS Outline Simulator/linux_labs/*
+!OS Outline Simulator/linux_labs/*.c
+!OS Outline Simulator/linux_labs/*.cpp
+!OS Outline Simulator/linux_labs/*.h
+!OS Outline Simulator/linux_labs/*.sh
+!OS Outline Simulator/linux_labs/Makefile
+!OS Outline Simulator/linux_labs/*.md
+
+# OS / Editor artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.tmp
+*.bak

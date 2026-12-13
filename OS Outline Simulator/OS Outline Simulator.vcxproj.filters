@@ -1,0 +1,96 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="Source Files">
+      <UniqueIdentifier>{4FC737F1-C7A5-4376-A066-2A32D752A2FF}</UniqueIdentifier>
+      <Extensions>cpp;c;cc;cxx;c++;cppm;ixx;def;odl;idl;hpj;bat;asm;asmx</Extensions>
+    </Filter>
+    <Filter Include="Header Files">
+      <UniqueIdentifier>{93995380-89BD-4b04-88EB-625FBE52EBFB}</UniqueIdentifier>
+      <Extensions>h;hh;hpp;hxx;h++;hm;inl;inc;ipp;xsd</Extensions>
+    </Filter>
+    <Filter Include="Resource Files">
+      <UniqueIdentifier>{67DA6AB6-F800-4c08-8B7A-83BB121AAD01}</UniqueIdentifier>
+      <Extensions>rc;ico;cur;bmp;dlg;rc2;rct;bin;rgs;gif;jpg;jpeg;jpe;resx;tiff;tif;png;wav;mfcribbon-ms</Extensions>
+    </Filter>
+    <Filter Include="Common">
+      <UniqueIdentifier>{7B384A21-51D2-4F4A-9B9A-3A5B1D6A1001}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Modules">
+      <UniqueIdentifier>{7B384A21-51D2-4F4A-9B9A-3A5B1D6A1002}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Modules\Fundamentals">
+      <UniqueIdentifier>{7B384A21-51D2-4F4A-9B9A-3A5B1D6A1003}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Modules\CpuScheduling">
+      <UniqueIdentifier>{7B384A21-51D2-4F4A-9B9A-3A5B1D6A1004}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Modules\Synchronization">
+      <UniqueIdentifier>{7B384A21-51D2-4F4A-9B9A-3A5B1D6A1005}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Modules\Deadlocks">
+      <UniqueIdentifier>{7B384A21-51D2-4F4A-9B9A-3A5B1D6A1006}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Modules\MemoryManagement">
+      <UniqueIdentifier>{7B384A21-51D2-4F4A-9B9A-3A5B1D6A1007}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Modules\FileDiskManagement">
+      <UniqueIdentifier>{7B384A21-51D2-4F4A-9B9A-3A5B1D6A1008}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Modules\LinuxLabs">
+      <UniqueIdentifier>{7B384A21-51D2-4F4A-9B9A-3A5B1D6A1009}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="OS Outline Simulator.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
+    <ClCompile Include="Modules\Fundamentals\FundamentalsModule.cpp">
+      <Filter>Modules\Fundamentals</Filter>
+    </ClCompile>
+    <ClCompile Include="Modules\CpuScheduling\CpuSchedulingModule.cpp">
+      <Filter>Modules\CpuScheduling</Filter>
+    </ClCompile>
+    <ClCompile Include="Modules\Synchronization\SynchronizationModule.cpp">
+      <Filter>Modules\Synchronization</Filter>
+    </ClCompile>
+    <ClCompile Include="Modules\Deadlocks\DeadlocksModule.cpp">
+      <Filter>Modules\Deadlocks</Filter>
+    </ClCompile>
+    <ClCompile Include="Modules\MemoryManagement\MemoryModule.cpp">
+      <Filter>Modules\MemoryManagement</Filter>
+    </ClCompile>
+    <ClCompile Include="Modules\FileDiskManagement\FileDiskModule.cpp">
+      <Filter>Modules\FileDiskManagement</Filter>
+    </ClCompile>
+    <ClCompile Include="Modules\LinuxLabs\LinuxLabsModule.cpp">
+      <Filter>Modules\LinuxLabs</Filter>
+    </ClCompile>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="Common\AppInfo.h">
+      <Filter>Common</Filter>
+    </ClInclude>
+    <ClInclude Include="Modules\Fundamentals\FundamentalsModule.h">
+      <Filter>Modules\Fundamentals</Filter>
+    </ClInclude>
+    <ClInclude Include="Modules\CpuScheduling\CpuSchedulingModule.h">
+      <Filter>Modules\CpuScheduling</Filter>
+    </ClInclude>
+    <ClInclude Include="Modules\Synchronization\SynchronizationModule.h">
+      <Filter>Modules\Synchronization</Filter>
+    </ClInclude>
+    <ClInclude Include="Modules\Deadlocks\DeadlocksModule.h">
+      <Filter>Modules\Deadlocks</Filter>
+    </ClInclude>
+    <ClInclude Include="Modules\MemoryManagement\MemoryModule.h">
+      <Filter>Modules\MemoryManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="Modules\FileDiskManagement\FileDiskModule.h">
+      <Filter>Modules\FileDiskManagement</Filter>
+    </ClInclude>
+    <ClInclude Include="Modules\LinuxLabs\LinuxLabsModule.h">
+      <Filter>Modules\LinuxLabs</Filter>
+    </ClInclude>
+  </ItemGroup>
+</Project>
