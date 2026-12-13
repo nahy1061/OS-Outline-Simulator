@@ -135,10 +135,13 @@
     <ClCompile Include="Common\InputUtils.cpp" />
     <ClCompile Include="Common\TheoryViewer.cpp" />
     <ClCompile Include="Modules\CpuScheduling\CpuSchedulingModule.cpp" />
+    <ClCompile Include="Modules\CpuScheduling\SchedulingAlgorithms.cpp" />
+    <ClCompile Include="Modules\Deadlocks\BankersAlgorithm.cpp" />
     <ClCompile Include="Modules\Deadlocks\DeadlocksModule.cpp" />
     <ClCompile Include="Modules\FileDiskManagement\FileDiskModule.cpp" />
     <ClCompile Include="Modules\Fundamentals\FundamentalsModule.cpp" />
     <ClCompile Include="Modules\LinuxLabs\LinuxLabsModule.cpp" />
+    <ClCompile Include="Modules\MemoryManagement\MemoryAlgorithms.cpp" />
     <ClCompile Include="Modules\MemoryManagement\MemoryModule.cpp" />
     <ClCompile Include="Modules\Synchronization\SynchronizationModule.cpp" />
     <ClCompile Include="OS Outline Simulator.cpp" />
@@ -149,10 +152,13 @@
     <ClInclude Include="Common\InputUtils.h" />
     <ClInclude Include="Common\TheoryViewer.h" />
     <ClInclude Include="Modules\CpuScheduling\CpuSchedulingModule.h" />
+    <ClInclude Include="Modules\CpuScheduling\SchedulingAlgorithms.h" />
+    <ClInclude Include="Modules\Deadlocks\BankersAlgorithm.h" />
     <ClInclude Include="Modules\Deadlocks\DeadlocksModule.h" />
     <ClInclude Include="Modules\FileDiskManagement\FileDiskModule.h" />
     <ClInclude Include="Modules\Fundamentals\FundamentalsModule.h" />
     <ClInclude Include="Modules\LinuxLabs\LinuxLabsModule.h" />
+    <ClInclude Include="Modules\MemoryManagement\MemoryAlgorithms.h" />
     <ClInclude Include="Modules\MemoryManagement\MemoryModule.h" />
     <ClInclude Include="Modules\Synchronization\SynchronizationModule.h" />
   </ItemGroup>

@@ -60,11 +60,20 @@
     <ClCompile Include="Modules\CpuScheduling\CpuSchedulingModule.cpp">
       <Filter>Modules\CpuScheduling</Filter>
     </ClCompile>
+    <ClCompile Include="Modules\CpuScheduling\SchedulingAlgorithms.cpp">
+      <Filter>Modules\CpuScheduling</Filter>
+    </ClCompile>
     <ClCompile Include="Modules\Synchronization\SynchronizationModule.cpp">
       <Filter>Modules\Synchronization</Filter>
     </ClCompile>
+    <ClCompile Include="Modules\Deadlocks\BankersAlgorithm.cpp">
+      <Filter>Modules\Deadlocks</Filter>
+    </ClCompile>
     <ClCompile Include="Modules\Deadlocks\DeadlocksModule.cpp">
       <Filter>Modules\Deadlocks</Filter>
+    </ClCompile>
+    <ClCompile Include="Modules\MemoryManagement\MemoryAlgorithms.cpp">
+      <Filter>Modules\MemoryManagement</Filter>
     </ClCompile>
     <ClCompile Include="Modules\MemoryManagement\MemoryModule.cpp">
       <Filter>Modules\MemoryManagement</Filter>
@@ -95,11 +104,20 @@
     <ClInclude Include="Modules\CpuScheduling\CpuSchedulingModule.h">
       <Filter>Modules\CpuScheduling</Filter>
     </ClInclude>
+    <ClInclude Include="Modules\CpuScheduling\SchedulingAlgorithms.h">
+      <Filter>Modules\CpuScheduling</Filter>
+    </ClInclude>
     <ClInclude Include="Modules\Synchronization\SynchronizationModule.h">
       <Filter>Modules\Synchronization</Filter>
     </ClInclude>
+    <ClInclude Include="Modules\Deadlocks\BankersAlgorithm.h">
+      <Filter>Modules\Deadlocks</Filter>
+    </ClInclude>
     <ClInclude Include="Modules\Deadlocks\DeadlocksModule.h">
       <Filter>Modules\Deadlocks</Filter>
+    </ClInclude>
+    <ClInclude Include="Modules\MemoryManagement\MemoryAlgorithms.h">
+      <Filter>Modules\MemoryManagement</Filter>
     </ClInclude>
     <ClInclude Include="Modules\MemoryManagement\MemoryModule.h">
       <Filter>Modules\MemoryManagement</Filter>
