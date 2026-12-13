@@ -21,7 +21,7 @@ OS Outline Simulator/
     Fundamentals/ CpuScheduling/ Synchronization/ Deadlocks/ MemoryManagement/ FileDiskManagement/ LinuxLabs/
   linux_labs/      WSL lab sources (C, shell script, Makefile)
   Tests/          Automated regression tests (run with --test)
-  Docs/           This README and USER_GUIDE
+  Docs/           USER_GUIDE
 ```
 
 ## Prerequisites
@@ -60,7 +60,7 @@ Run the automated self-tests (no interactive menu):
 x64\Debug\OS Outline Simulator.exe --test
 ```
 
-See `USER_GUIDE.md` for menu usage.
+See `OS Outline Simulator/Docs/USER_GUIDE.md` for menu usage.
 
 ## Linux labs (WSL 2)
 
