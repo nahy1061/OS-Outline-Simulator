@@ -87,6 +87,9 @@
     <ClCompile Include="Modules\LinuxLabs\LinuxLabsModule.cpp">
       <Filter>Modules\LinuxLabs</Filter>
     </ClCompile>
+    <ClCompile Include="Tests\SimulatorTests.cpp">
+      <Filter>Source Files</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Common\AppInfo.h">
@@ -133,6 +136,9 @@
     </ClInclude>
     <ClInclude Include="Modules\LinuxLabs\LinuxLabsModule.h">
       <Filter>Modules\LinuxLabs</Filter>
+    </ClInclude>
+    <ClInclude Include="Tests\SimulatorTests.h">
+      <Filter>Header Files</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

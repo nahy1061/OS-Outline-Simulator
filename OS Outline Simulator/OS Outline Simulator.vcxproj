@@ -146,6 +146,7 @@
     <ClCompile Include="Modules\MemoryManagement\MemoryModule.cpp" />
     <ClCompile Include="Modules\Synchronization\SynchronizationModule.cpp" />
     <ClCompile Include="OS Outline Simulator.cpp" />
+    <ClCompile Include="Tests\SimulatorTests.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Common\AppInfo.h" />
@@ -163,6 +164,7 @@
     <ClInclude Include="Modules\MemoryManagement\MemoryAlgorithms.h" />
     <ClInclude Include="Modules\MemoryManagement\MemoryModule.h" />
     <ClInclude Include="Modules\Synchronization\SynchronizationModule.h" />
+    <ClInclude Include="Tests\SimulatorTests.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

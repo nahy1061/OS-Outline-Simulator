@@ -1,5 +1,6 @@
 
 #include <iostream>
+#include <string>
 #include <vector>
 
 #include "Common/ConsoleUI.h"
@@ -10,6 +11,7 @@
 #include "Modules/LinuxLabs/LinuxLabsModule.h"
 #include "Modules/MemoryManagement/MemoryModule.h"
 #include "Modules/Synchronization/SynchronizationModule.h"
+#include "Tests/SimulatorTests.h"
 
 namespace {
 
@@ -36,8 +38,12 @@ void showCourseOutlineOverview() {
 
 } // namespace
 
-int main() {
+int main(int argc, char** argv) {
     osim::ui::initConsole();
+
+    if (argc > 1 && std::string(argv[1]) == "--test") {
+        return osim::tests::runAllTests() ? 0 : 1;
+    }
 
     const std::vector<osim::ui::MenuOption> mainOptions = {
         {"OS Fundamentals & Process Management", "MOD 1", osim::fundamentals::runMenu},
