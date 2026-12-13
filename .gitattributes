@@ -1,0 +1,4 @@
+# Preserve Unix LF line endings for WSL/Linux lab scripts and Makefiles
+OS\ Outline\ Simulator/linux_labs/*.sh text eol=lf
+OS\ Outline\ Simulator/linux_labs/Makefile text eol=lf
+OS\ Outline\ Simulator/linux_labs/*.c text eol=lf
